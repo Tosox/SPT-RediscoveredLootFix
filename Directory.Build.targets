@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <_SPTFound Condition="Exists('$(SPTPath)\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll')">true</_SPTFound>
+    <_SPTFound Condition="Exists('$(SPTPath)\BepInEx\interop\Assembly-CSharp.dll')">true</_SPTFound>
   </PropertyGroup>
 
   <Target Name="CheckSPTPath" AfterTargets="Build" Condition="'$(_SPTFound)' != 'true'">

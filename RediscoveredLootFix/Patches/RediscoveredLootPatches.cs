@@ -1,9 +1,8 @@
 using EFT;
 using EFT.InventoryLogic;
-using EFT.UI;
 using EFT.UI.DragAndDrop;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.Reflection;
 
@@ -40,9 +39,9 @@ namespace Tosox.RediscoveredLootFix.Patches
         }
 
         [PatchPostfix]
-        public static void Postfix(GridView __instance, ItemController ____itemController, UIParent ___UI)
+        public static void Postfix(GridView __instance)
         {
-            if (____itemController.SearchController is not ActiveSearchController searchController)
+            if (__instance._itemController.SearchController is not ActiveSearchController searchController)
                 return;
 
             void Handler(ActiveSearchController controller, Item item)
@@ -52,7 +51,8 @@ namespace Tosox.RediscoveredLootFix.Patches
             }
 
             SetItemAsKnownPatch.OnItemRediscovered += Handler;
-            ___UI.AddDisposable(() => SetItemAsKnownPatch.OnItemRediscovered -= Handler);
+            Il2CppSystem.Action unsubscribe = new Action(() => SetItemAsKnownPatch.OnItemRediscovered -= Handler);
+            __instance.UI.AddDisposable(unsubscribe);
         }
     }
 }

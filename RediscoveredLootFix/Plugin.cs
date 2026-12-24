@@ -1,11 +1,13 @@
 using BepInEx;
-using SPT.Reflection.Patching;
+using BepInEx.Unity.IL2CPP;
+using SPTushonka.Reflection.Patching;
 using Tosox.RediscoveredLootFix.Patches;
 
 namespace Tosox.RediscoveredLootFix
 {
     [BepInPlugin(ModInfo.ModGuid, ModInfo.Name, ModInfo.Version)]
-    public class Plugin : BaseUnityPlugin
+    [BepInDependency("com.sptushonka.core", "~5.0.0")]
+    public class Plugin : BasePlugin
     {
         private readonly ModulePatch[] _patches =
         [
@@ -13,18 +15,12 @@ namespace Tosox.RediscoveredLootFix
             new GridViewShowPatch()
         ];
 
-        internal void Awake()
+        public override void Load()
         {
             foreach (var patch in _patches)
                 patch.Enable();
 
-            Logger.LogInfo("Plugin loaded successfully");
-        }
-
-        internal void OnDestroy()
-        {
-            foreach (var patch in _patches)
-                patch.Disable();
+            Log.LogInfo("Plugin loaded successfully");
         }
     }
 }
