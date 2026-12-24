@@ -44,8 +44,8 @@ namespace $(RootNamespace)
       <_ModDir>$([MSBuild]::NormalizeDirectory('$(SPTPath)', '$(_ModLayout)'))</_ModDir>
     </PropertyGroup>
 
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(_ModDir)" />
-    <Copy SourceFiles="@(_ModAssets)" DestinationFiles="@(_ModAssets->'$(_ModDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(_ModDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_ModAssets)" DestinationFiles="@(_ModAssets->'$(_ModDir)%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="Deployed $(TargetFileName) to $(_ModDir)" />
   </Target>
 
