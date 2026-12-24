@@ -8,6 +8,32 @@
     <Warning Condition="'$(SPTPath)' != ''" Text="SPTPath '$(SPTPath)' is not an SPT installation, skipping the deploy. Fix it in Directory.Build.local.props." />
   </Target>
 
+  <Target Name="GenerateModInfo" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup>
+      <_ModInfoPath>$(IntermediateOutputPath)ModInfo.g.cs</_ModInfoPath>
+      <_ModInfoText><![CDATA[
+namespace $(RootNamespace)
+{
+    internal static class ModInfo
+    {
+        public const string ModGuid = "$(ModGuid)"%3B
+        public const string Name = "$(Product)"%3B
+        public const string Author = "$(Authors)"%3B
+        public const string Version = "$(Version)"%3B
+        public const string Url = "$(Company)"%3B
+    }
+}
+]]></_ModInfoText>
+    </PropertyGroup>
+
+    <WriteLinesToFile File="$(_ModInfoPath)" Lines="$(_ModInfoText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+
+    <ItemGroup>
+      <Compile Include="$(_ModInfoPath)" />
+      <FileWrites Include="$(_ModInfoPath)" />
+    </ItemGroup>
+  </Target>
+
   <Target Name="_ResolveModLayout">
     <PropertyGroup>
       <_IsServerMod Condition="'%(PackageReference.Identity)' == 'SPTushonka.Server.Core' Or '%(PackageReference.Identity)' == 'SPTarkov.Server.Core'">true</_IsServerMod>
